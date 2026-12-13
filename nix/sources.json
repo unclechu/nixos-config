@@ -29,10 +29,10 @@
         "homepage": null,
         "owner": "unclechu",
         "repo": "bashrc",
-        "rev": "74db8c967f4ecf77c741d9a4dbaa6b38142cd465",
-        "sha256": "1zw7zd99gbhjv4k85llc63ygi0kbs3fxmi8jkiny3x1ymdhycrdj",
+        "rev": "39956e1468ba3a2c4fc587a07fe2ca2b33422279",
+        "sha256": "1h31jbncr272gvb6yp381yqf1dks6z6pnh6275apifc1c6zgzsbr",
         "type": "tarball",
-        "url": "https://github.com/unclechu/bashrc/archive/74db8c967f4ecf77c741d9a4dbaa6b38142cd465.tar.gz",
+        "url": "https://github.com/unclechu/bashrc/archive/39956e1468ba3a2c4fc587a07fe2ca2b33422279.tar.gz",
         "url_template": "https://github.com/<owner>/<repo>/archive/<rev>.tar.gz"
     },
     "gpaste-gui": {
