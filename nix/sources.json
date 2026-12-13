@@ -53,10 +53,10 @@
         "homepage": "https://nix-community.github.io/home-manager/",
         "owner": "nix-community",
         "repo": "home-manager",
-        "rev": "24f2190587513b9c2f73db112a17844ae912d965",
-        "sha256": "0z9ivs49j8n7r20kbyh86x59fl3izd90407djz678jfmwvp65pyp",
+        "rev": "8427ce843886296bcba163ed3c6ed4368a676362",
+        "sha256": "1hy779fmnzmih2n7splgg0458mf53vsir6zbilhl2lsj992qix67",
         "type": "tarball",
-        "url": "https://github.com/nix-community/home-manager/archive/24f2190587513b9c2f73db112a17844ae912d965.tar.gz",
+        "url": "https://github.com/nix-community/home-manager/archive/8427ce843886296bcba163ed3c6ed4368a676362.tar.gz",
         "url_template": "https://github.com/<owner>/<repo>/archive/<rev>.tar.gz"
     },
     "musnix": {
@@ -65,10 +65,10 @@
         "homepage": "",
         "owner": "musnix",
         "repo": "musnix",
-        "rev": "18abb4b12032a1b7040af74cda90d01268d67024",
-        "sha256": "1ra14dw70rk1zjgzbbkb6r483gafvh5lrbzx5f4qrh7mf85cjbr1",
+        "rev": "bd08173d4865aacb19f131bcdd6e159b1975716b",
+        "sha256": "045r07kn7iwzqijp1sadwwh229ssvn205igk903s5y96wa4j8qdb",
         "type": "tarball",
-        "url": "https://github.com/musnix/musnix/archive/18abb4b12032a1b7040af74cda90d01268d67024.tar.gz",
+        "url": "https://github.com/musnix/musnix/archive/bd08173d4865aacb19f131bcdd6e159b1975716b.tar.gz",
         "url_template": "https://github.com/<owner>/<repo>/archive/<rev>.tar.gz"
     },
     "neovimrc": {
@@ -125,10 +125,10 @@
         "homepage": null,
         "owner": "unclechu",
         "repo": "tmuxrc",
-        "rev": "37bf50dd495e95f55b294e72c67c6544a42285d4",
-        "sha256": "0yjs31nqjlrd61i3707hgm3dr1siv5xcq8mlwwbnm9a3k2c4d1vg",
+        "rev": "81230445bbdd77c73855f8bba4100a8404744e32",
+        "sha256": "1j3lqp94qwpspd8k2i9zm81sh9d71yj4jr2rpnd1xhyrjg4ffmka",
         "type": "tarball",
-        "url": "https://github.com/unclechu/tmuxrc/archive/37bf50dd495e95f55b294e72c67c6544a42285d4.tar.gz",
+        "url": "https://github.com/unclechu/tmuxrc/archive/81230445bbdd77c73855f8bba4100a8404744e32.tar.gz",
         "url_template": "https://github.com/<owner>/<repo>/archive/<rev>.tar.gz"
     },
     "xlib-keys-hack": {
