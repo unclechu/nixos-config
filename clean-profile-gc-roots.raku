@@ -444,7 +444,7 @@ package Cleanup {
       method EXISTS-KEY(Key \k --> Bool:D) { %!data{k.Str}:exists }
       method ASSIGN-KEY(Key \k, Value \v) { %!data{k.Str} = v }
       method elems(--> UInt:D) { %!data.elems }
-      method keys(--> Keys:D) { %!data.keys.map(*.&Types::Parse::parseNixosVersionKey).List }
+      method keys(--> Keys:D) { %!data.keys.map(&Types::Parse::parseNixosVersionKey).List }
       method values(--> Values:D) { %!data.values.List }
 
       method kv(--> Seq:D) {

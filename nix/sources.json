@@ -48,15 +48,15 @@
         "url_template": "https://github.com/<owner>/<repo>/archive/<rev>.tar.gz"
     },
     "home-manager": {
-        "branch": "release-26.05",
+        "branch": "release-26.11",
         "description": "Manage a user environment using Nix  [maintainer=@rycee] ",
         "homepage": "https://nix-community.github.io/home-manager/",
         "owner": "nix-community",
         "repo": "home-manager",
-        "rev": "8427ce843886296bcba163ed3c6ed4368a676362",
-        "sha256": "1hy779fmnzmih2n7splgg0458mf53vsir6zbilhl2lsj992qix67",
+        "rev": "3be7d9ff828ecc71ea5f1228ccaa235e59c510a0",
+        "sha256": "0ranr4s3pdws5zk2hlvz0m0irgr57chsw6j1225nppifmk0yn9ng",
         "type": "tarball",
-        "url": "https://github.com/nix-community/home-manager/archive/8427ce843886296bcba163ed3c6ed4368a676362.tar.gz",
+        "url": "https://github.com/nix-community/home-manager/archive/3be7d9ff828ecc71ea5f1228ccaa235e59c510a0.tar.gz",
         "url_template": "https://github.com/<owner>/<repo>/archive/<rev>.tar.gz"
     },
     "musnix": {
@@ -93,6 +93,18 @@
         "sha256": "1gihx73l6pch9q9fd20r41h8brybchxvnmg9fiwwhzf475ks8352",
         "type": "tarball",
         "url": "https://github.com/zielmicha/nim-dbus/archive/9aedf3c455554ccef2c7741d2379f5af0ac85e55.tar.gz",
+        "url_template": "https://github.com/<owner>/<repo>/archive/<rev>.tar.gz"
+    },
+    "nixpkgs-26.05": {
+        "branch": "nixos-26.05",
+        "description": "Nix Packages collection & NixOS",
+        "homepage": "",
+        "owner": "NixOS",
+        "repo": "nixpkgs",
+        "rev": "d80303f81960ce9fb2a936d5346dc2d84b847b6f",
+        "sha256": "0szvswr9q98a1ia1nsjb7jwxlh6bq5r05qc2x9mvjx6hp8swm9x8",
+        "type": "tarball",
+        "url": "https://github.com/NixOS/nixpkgs/archive/d80303f81960ce9fb2a936d5346dc2d84b847b6f.tar.gz",
         "url_template": "https://github.com/<owner>/<repo>/archive/<rev>.tar.gz"
     },
     "place-cursor-at": {

@@ -7,6 +7,8 @@ in
 {
   home-manager.users.${wenzelUserName} = {
     home.pointerCursor = {
+      enable = true;
+
       x11 = {
         enable = true;
         defaultCursor = "left_ptr";

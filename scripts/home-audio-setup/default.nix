@@ -19,7 +19,6 @@
 , jack2 ? pkgs.jack2
 , jack-example-tools ? pkgs.jack-example-tools
 , jalv ? pkgs.jalv
-, calf ? pkgs.calf
 , lsp-plugins ? pkgs.lsp-plugins # TODO: Add to LV_PATH
 , xmlstarlet ? pkgs.xmlstarlet
 
@@ -32,10 +31,13 @@
 , amp-power-switch ? amp-power-controller.amp-power-switch
 , terminal-emulators ? callPackage ../../terminal-emulators.nix {}
 , wmConfig ? builtins.fromTOML (builtins.readFile ../../gui/wm-config.toml)
+, nixpkgs2605 ? import niv-sources."nixpkgs-26.05" {}
+, gtk2GuiCalf ? nixpkgs2605.calf
 }:
 
 let
   pkgs = null;
+  calf = gtk2GuiCalf;
 
   tmuxed-alacritty-new-name =
     wmConfig.terminal-configuration.${wmConfig.terminal}.shell-commands.new;

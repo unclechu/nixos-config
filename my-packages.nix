@@ -13,11 +13,23 @@ let
     inherit (pkgs-unstable) freetube ardour neovim-unwrapped;
   };
 
+  gtk2apps = let
+    pkgs-2605 = import sources."nixpkgs-26.05" {};
+  in {
+    gpaste-gui = pkgs-2605.callPackage sources.gpaste-gui {};
+    inherit (pkgs-2605)
+      patchage
+      eq10q
+      hexchat
+      calf
+      ;
+  };
+
   # *** apps ***
 
   wenzels-bash = pkgs.callPackage apps/wenzels-bash.nix {};
   tmux-config = pkgs.callPackage sources.tmuxrc {};
-  gpaste-gui = pkgs.callPackage sources.gpaste-gui {};
+  inherit (gtk2apps) gpaste-gui;
   terminal-emulators = import ./terminal-emulators.nix { inherit pkgs lib; };
   invert-window-colors = pkgs.callPackage apps/invert-window-colors {};
 
@@ -92,7 +104,7 @@ in
       pkgs.tree
       pkgs.bat # Command-line file viewer with syntax highlighting
       pkgs.lf # Command-line file manager
-      pkgs.silver-searcher
+      pkgs.silver-searcher-ng
       pkgs.zip pkgs.unzip pkgs.p7zip
       pkgs.parallel
       pkgs.entr
@@ -132,8 +144,6 @@ in
       pkgs.parted pkgs.gparted
       pkgs.pciutils
       pkgs.sshfs
-      pkgs.curlftpfs
-      pkgs.jmtpfs
       pkgs.glib # for “gio”
       pkgs.usbutils
       pkgs.dnsutils
@@ -179,8 +189,8 @@ in
       }))
       pkgs.jack_capture
       pkgs.qjackctl
-      pkgs.patchage
-      (pkgs.callPackage apps/patchance.nix {})
+      gtk2apps.patchage
+      pkgs.patchance
       pkgs.audacious
       pkgs.audacity
       # Use newer Ardour 8.11 instead of 8.8 (8.8 is very buggy)
@@ -195,10 +205,10 @@ in
       pkgs.lame # MP3 encoder utility
 
       # lv2 plugins
-      pkgs.calf
+      gtk2apps.calf
       pkgs.artyFX
       pkgs.drumgizmo
-      pkgs.eq10q
+      gtk2apps.eq10q
       # FIXME: Currently broken, see: https://github.com/NixOS/nixpkgs/issues/373829
       # pkgs.fmsynth
       pkgs.fomp
@@ -254,7 +264,7 @@ in
       pkgs.kicad # schematics designing tool
 
       # documents
-      pkgs.libreoffice-fresh
+      pkgs.libreoffice
 
       # desktop environment
       pkgs.tk
@@ -292,7 +302,7 @@ in
 
       # instant messaging/communication
       (pkgs.callPackage apps/psi-plus.nix {})
-      pkgs.hexchat
+      gtk2apps.hexchat
       pkgs.weechat
       pkgs.nheko
       pkgs.dino

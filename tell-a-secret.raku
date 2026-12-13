@@ -17,6 +17,18 @@ my Str:D \machine-specific-secret-symlink = 'machine-specific.secret.nix';
 # Apart from hardware secrets list that is formed automatically
 my @extra-secrets is Array:D[Str:D] = keys-file, 'secret.nix';
 
+# Shell text coloring helpers
+sub red(Str:D \x --> Str:D) { "\e[31m{x}\e[0m" }
+sub green(Str:D \x --> Str:D) { "\e[32m{x}\e[0m" }
+sub blue(Str:D \x --> Str:D) { "\e[34m{x}\e[0m" }
+sub yellow(Str:D \x --> Str:D) { "\e[1;33m{x}\e[0m" }
+
+# More abstract shell text coloring helpers
+sub error(Str:D \x --> Str:D) { red x }
+sub warning(Str:D \x --> Str:D) { yellow x }
+sub info(Str:D \x --> Str:D) { green x }
+sub debug(Str:D \x --> Str:D) { blue x }
+
 sub expand-executable(Str:D \e) of Str:D {
   { given IO::Path.new: e, :CWD($_) { return .absolute if .e } } for $*SPEC.path;
   die error
@@ -29,18 +41,6 @@ constant \ls = expand-executable 'ls';
 constant \ln = expand-executable 'ln';
 constant \gpg = expand-executable 'gpg';
 constant \diff = expand-executable 'diff';
-
-# Shell text coloring helpers
-sub red(Str:D \x --> Str:D) { "\e[31m{x}\e[0m" }
-sub green(Str:D \x --> Str:D) { "\e[32m{x}\e[0m" }
-sub blue(Str:D \x --> Str:D) { "\e[34m{x}\e[0m" }
-sub yellow(Str:D \x --> Str:D) { "\e[1;33m{x}\e[0m" }
-
-# More abstract shell text coloring helpers
-sub error(Str:D \x --> Str:D) { red x }
-sub warning(Str:D \x --> Str:D) { yellow x }
-sub info(Str:D \x --> Str:D) { green x }
-sub debug(Str:D \x --> Str:D) { blue x }
 
 sub get-hardware-dir-files(--> Seq:D) {
   given run «"{ls}" -- "{hardware-dir}/"», :out { LEAVE {.sink}; .out.slurp(:close).lines }
