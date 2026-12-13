@@ -77,10 +77,10 @@
         "homepage": null,
         "owner": "unclechu",
         "repo": "neovimrc",
-        "rev": "c4c7cef1b07a30c38428ff478ac8db81ae863685",
-        "sha256": "1inpak1cbri77pznd7imgr59flm6xpnxj76wamwcxw2l9gqlpfks",
+        "rev": "b882c24c436ae425b3d15e8b91cb32b860efcb7a",
+        "sha256": "0vanif19b0zd2drhhifbvxii4103ywyns9bp0sz4vw2b8pji0mjp",
         "type": "tarball",
-        "url": "https://github.com/unclechu/neovimrc/archive/c4c7cef1b07a30c38428ff478ac8db81ae863685.tar.gz",
+        "url": "https://github.com/unclechu/neovimrc/archive/b882c24c436ae425b3d15e8b91cb32b860efcb7a.tar.gz",
         "url_template": "https://github.com/<owner>/<repo>/archive/<rev>.tar.gz"
     },
     "nim-dbus": {
