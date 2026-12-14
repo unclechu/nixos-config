@@ -10,6 +10,7 @@ in
   imports = [
     gui/xmonad
     gui/i3
+    gui/gtk2.nix
   ];
 
   environment = {
