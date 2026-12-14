@@ -27,16 +27,21 @@ let
   );
 
   # LSP for Haskell
-  hls = (pkgs.haskell-language-server.override {
-    inherit haskellPackages;
-
-    supportedGhcVersions = [
-      (builtins.replaceStrings ["."] [""] ghc.version)
-    ];
-  });
+  hls = pkgs.haskell-language-server;
+  #hls = (pkgs.haskell-language-server.override {
+  #  inherit haskellPackages;
+  #
+  #  supportedGhcVersions = [
+  #    (lib.pipe ghc.version [
+  #      builtins.splitVersion
+  #      (pkgs.lib.take 3)
+  #      (pkgs.lib.join "")
+  #    ])
+  #  ];
+  #});
 
   shell = pkgs.mkShell {
-    buildInputs = [
+    packages = [
       hls
       ghc
     ];
@@ -46,5 +51,5 @@ in
 (if inNixShell then shell else {}) //
 # Exported attributes
 {
-  inherit ghc hsPkgsFn;
+  inherit ghc hsPkgsFn hls;
 }

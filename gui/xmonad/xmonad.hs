@@ -862,18 +862,25 @@ displayNToNum = \case D1 → 1 ; D2 → 2 ; D3 → 3 ; D4 → 4
 -- | Complete XMonad configuration
 completeConfig ∷ Options → PolybarInterface → XMonad.X () → XConfig _layout
 completeConfig opts polybarInterface myStartupHook
-  -- Real fullscreen instead of bounding the fullscreen to the window dimentions.
-  -- But I personally prefer to keep windows inside their tiles even when they are fullscreened.
-  -- N.B. Note that this one must come above “ewmh”.
-  -- EwmhDesktops.ewmhFullscreen
-
   = ManageDocks.docks
-  . EwmhDesktops.setEwmhActivateHook UrgencyHook.doAskUrgent
-  . EwmhDesktops.ewmh
+  . ewmhConfig
   . UrgencyHook.withUrgencyHook UrgencyHook.NoUrgencyHook
   . pagerHints
   . withKeysModes opts
   $ myConfig opts polybarInterface myStartupHook
+
+ewmhConfig ∷ XConfig _layout → XConfig _layout
+ewmhConfig
+  = fullscreen
+  . EwmhDesktops.setEwmhActivateHook UrgencyHook.doAskUrgent
+  . EwmhDesktops.ewmh
+  where
+    fullscreen
+      -- Bounding the fullscreened applications to the window dimentions.
+      -- I personally prefer to keep windows inside their tiles even when they are fullscreened.
+      -- N.B. Note that this one must come above “ewmh”.
+      = EwmhDesktops.setEwmhFullscreenHooks XMonad.idHook XMonad.idHook
+      . EwmhDesktops.ewmhFullscreen
 
 myWorkspaces ∷ [WorkspaceLabel]
 myWorkspaces = show <$> [1 .. 10 ∷ Word]
