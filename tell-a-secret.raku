@@ -284,8 +284,8 @@ multi sub MAIN('diff', *@files) {
       "The difference between ’$_.asc’ and its unencrypted counterpart ’$_‘:";
 
     given run «"{diff}" --color - -- "$_"», :in {
-      LEAVE { .so } # Ignore non-zero exit code by using “.so”
-      .in.spurt(decrypted-contents, :close);
+      .in.spurt(decrypted-contents);
+      .in.close.so; # Ignore non-zero exit code by using “.so”
     }
   }
 }
