@@ -89,4 +89,10 @@ in
       . ${lib.escapeShellArg wenzels-bash.history-settings-file-path}
     '';
   };
+
+  # Prevent Home Manager's boot-time dconf activation from
+  # spawning GVfs on a temporary D-Bus session.
+  # https://github.com/nix-community/home-manager/issues/10203
+  # TODO: Remove when the issue is resolved.
+  systemd.services."home-manager-${wenzelUserName}".environment.GIO_USE_VFS = "local";
 }
