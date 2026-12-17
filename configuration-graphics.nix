@@ -17,7 +17,7 @@ in
     ./configuration.nix
   ];
 
-  nixpkgs.overlays = import ./overlays ++ [
+  nixpkgs.overlays = lib.mkAfter [
     # A hack to make system profile name available in all of the modules.
     # It’s available as “pkgs.systemProfile” but only inside this NixOS configuration
     # (not available in <nixpkgs> channel).

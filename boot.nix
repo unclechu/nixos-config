@@ -1,6 +1,6 @@
 # Author: Viacheslav Lotsmanov
 # License: MIT https://raw.githubusercontent.com/unclechu/nixos-config/master/LICENSE
-{ config, pkgs, ... }:
+{ config, pkgs, lib, ... }:
 {
   boot = {
     loader = {
@@ -27,6 +27,6 @@
 
     kernelModules = config.my-boot-attributes.kernelModules;
     kernelParams = config.my-boot-attributes.kernelParams;
-    kernelPackages = pkgs.linuxPackages_latest;
+    kernelPackages = lib.mkDefault pkgs.linuxPackages_latest;
   };
 }

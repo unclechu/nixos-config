@@ -63,7 +63,7 @@ in
   nixpkgs.hostPlatform = "x86_64-linux";
 
   nix.settings.max-jobs = 4;
-  powerManagement.cpuFreqGovernor = "powersave";
+  powerManagement.cpuFreqGovernor = lib.mkDefault "powersave";
 
   services.displayManager.autoLogin.enable = true;
   services.displayManager.autoLogin.user = wenzelUserName;

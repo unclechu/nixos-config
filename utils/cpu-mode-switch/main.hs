@@ -1,6 +1,10 @@
 -- Author: Viacheslav Lotsmanov
 -- License: MIT https://raw.githubusercontent.com/unclechu/nixos-config/master/LICENSE
 
+-- TODO: FIXME: Handle disabled offline logical CPUs (@nosmt@) properly.
+--              If their @cpufreq/scaling_governor@ files become unavailable,
+--              it could fail when attempting to read them.
+
 {-# LANGUAGE UnicodeSyntax, ViewPatterns, LambdaCase #-}
 {-# OPTIONS_GHC -Wall -Wno-missing-signatures -Wno-unrecognised-pragmas #-}
 {-# HLINT ignore "Redundant <$>" #-}

@@ -3,7 +3,7 @@
 
 # This file is supposed to be symlinked as "machine-specific.nix"
 # and imported in "configuration.nix".
-{ pkgs, ... }:
+{ pkgs, lib, ... }:
 
 let
   swap = {
@@ -87,6 +87,6 @@ in
   };
 
   nix.settings.max-jobs = 4;
-  powerManagement.cpuFreqGovernor = "powersave";
+  powerManagement.cpuFreqGovernor = lib.mkDefault "powersave";
   hardware.cpu.intel.updateMicrocode = true;
 }
