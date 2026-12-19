@@ -162,8 +162,8 @@ let
           { on = true; f = 145.; l = -6.; q = 20.; }
           { on = true; f = 160.; l = -7.; q = 20.; }
 
-          { on = false; f = 2000.; l = -6.; q = 16.; }
-          { on = false; f = 2300.; l = -6.; q = 21.; }
+          { on = true; f = 2000.; l = -6.; q = 16.; }
+          { on = true; f = 2300.; l = -6.; q = 21.; }
           { on = true; f = 2500.; l = -6.; q = 22.; }
 
           # For “Visaton G 25 FFL”:
