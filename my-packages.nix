@@ -301,7 +301,7 @@ in
       pkgs.cheese
 
       # instant messaging/communication
-      (pkgs.callPackage apps/psi-plus.nix {})
+      (pkgs.callPackage apps/psi-plus.nix { enablePsiMedia = true; })
       gtk2apps.hexchat
       pkgs.weechat
       pkgs.nheko
