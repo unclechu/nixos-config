@@ -155,6 +155,8 @@ let
     services.avahi.enable = lib.mkForce false;
     services.tor.enable = lib.mkForce false;
     services.tor.client.enable = lib.mkForce false;
+    services.i2pd.enable = lib.mkForce false;
+    services.i2p.enable = lib.mkForce false;
 
     # hardware.bluetooth.enable = lib.mkForce false;
     # services.blueman.enable = lib.mkForce false;
