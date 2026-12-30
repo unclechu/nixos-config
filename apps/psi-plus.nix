@@ -38,13 +38,13 @@ assert enablePsiMedia -> enablePlugins;
 
 stdenv.mkDerivation rec {
   pname = "psi-plus";
-  version = "2.1.60";
+  version = "2.1.110";
 
   src = fetchFromGitHub {
     owner = "psi-plus";
     repo = "psi-plus-snapshots";
     tag = version;
-    hash = "sha256-PMmMA3WQ3bt+gb3JQINyp9SbMNi/s+5G2/eX1CPfwGc=";
+    hash = "sha256-IlPoehTpOYuPORXFUqIADUH4ZCBEjWCuAUXMndF6i3M=";
   };
 
   # Prevent Qt from cluttering the build log with UTF-8 locale warnings.
