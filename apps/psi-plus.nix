@@ -38,13 +38,13 @@ assert enablePsiMedia -> enablePlugins;
 
 stdenv.mkDerivation rec {
   pname = "psi-plus";
-  version = "2.1.110";
+  version = "2.1.151";
 
   src = fetchFromGitHub {
     owner = "psi-plus";
     repo = "psi-plus-snapshots";
     tag = version;
-    hash = "sha256-IlPoehTpOYuPORXFUqIADUH4ZCBEjWCuAUXMndF6i3M=";
+    hash = "sha256-9v0eoqNIWSe7Y0E0RbKe9v3T29G9+OSs4al4hEXTqlY=";
   };
 
   # Prevent Qt from cluttering the build log with UTF-8 locale warnings.
@@ -62,6 +62,7 @@ stdenv.mkDerivation rec {
     # https://github.com/psi-im/qca
     (lib.cmakeBool "IRIS_BUNDLED_QCA" true)
     (lib.cmakeBool "IRIS_BUNDLED_OMEMO_C" false)
+    (lib.cmakeFeature "JDNS_VERSION" "3.2.0")
   ]
   ++ lib.optionals enablePsiMedia [
     (lib.cmakeBool "PSIMEDIA_ENABLE_SRTP" true)
